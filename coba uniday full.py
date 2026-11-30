@@ -1,5 +1,5 @@
 import csv
-
+  
 nilai_list = []
 ipk_list = []
 jadwal_list = []
@@ -12,7 +12,7 @@ def baca_csv(nama_file):
         with open(nama_file, "r", newline="") as file:
             reader = csv.DictReader(file)
             for data in reader:
-                hasil.append(data)
+                hasil.append(data)  
     except FileNotFoundError:
         hasil = []
     return hasil
@@ -184,8 +184,32 @@ def todo_list(nama):
                 writer.writerow([nama, tugas, matkul, deskripsi, deadline, prioritas, "Belum Selesai"])
             print("\nTugas berhasil ditambahkan!")
         elif pilihan == "2":
-            print("UNIDAY - MY TASK LIST - " + nama)
-            print("Track Your Daily Tasks")
+            print("\n" + "=" * 110)
+            print("                  UNIDAY - MY TASK LIST - " + nama)
+            print("                    Track Your Daily Tasks")
+            print("=" * 110)
+            semua = baca_csv("todo.csv")
+            daftar_tugas = []
+            for data in semua:
+                if data["Nama"] == nama:
+                    daftar_tugas.append(data)
+
+            if len(daftar_tugas) == 0:
+                print("\nBelum ada tugas yang ditambahkan.")
+            else:
+                print(f"{'NO':<5} {'TUGAS':<17} {'MATKUL':<17} {'DESKRIPSI':<22} {'DEADLINE':<15} {'PRIORITAS':<15} {'STATUS'}")
+                print("-" * 110)
+                for nomor in range(len(daftar_tugas)):
+                    data = daftar_tugas[nomor]
+                    print(f"{nomor + 1:<5} {data['Tugas'][:16]:<17} {data['Mata Kuliah'][:16]:<17} {data['Deskripsi'][:21]:<22} {data['Deadline'][:14]:<15} {data['Prioritas'][:14]:<15} {data['Status']}")
+                print("-" * 110)
+                print("Total Tugas: " + str(len(daftar_tugas)))
+                print("=" * 110)
+        elif pilihan == "3":
+            print("\n" + "=" * 110)
+            print("                    UNIDAY - TASK CHECKLIST")
+            print("                     Track Your Daily Tasks")
+            print("=" * 110)
             semua = baca_csv("todo.csv")
             daftar_tugas = []
             for data in semua:
@@ -194,65 +218,64 @@ def todo_list(nama):
             if len(daftar_tugas) == 0:
                 print("\nBelum ada tugas yang ditambahkan.")
             else:
-                print("=" * 95)
-                print("NO | TUGAS | MATA KULIAH | DESKRIPSI | DEADLINE | PRIORITAS | STATUS")
-                print("=" * 95)
+                print(f"{'NO':<5} {'STATUS':<10} {'TUGAS':<25} {'MATKUL':<25} {'DEADLINE'}")
+                print("-" * 110)
                 for nomor in range(len(daftar_tugas)):
                     data = daftar_tugas[nomor]
-                    print(str(nomor + 1) + " | " + data["Tugas"] + " | " + data["Mata Kuliah"] + " | " + data["Deskripsi"] + " | " + data["Deadline"] + " | " + data["Prioritas"] + " | " + data["Status"])
-                print("=" * 95)
-                print("Total Tugas: " + str(len(daftar_tugas)) + " | Nama: " + nama)
-        elif pilihan == "3":
-            print("\n========================================")
-            print("        UNIDAY - TASK CHECKLIST")
-            print("          Track Your Daily Tasks")
-            print("========================================")
-            print("Keterangan: No | Status [ ] Belum / [V] Selesai | Tugas")
-            semua = baca_csv("todo.csv")
-            daftar_tugas = []
-            for data in semua:
-                if data["Nama"] == nama:
-                    daftar_tugas.append(data)
-            for nomor in range(len(daftar_tugas)):
-                data = daftar_tugas[nomor]
-                tanda = "[ ]"
-                if data["Status"] == "Selesai":
-                    tanda = "[V]"
-                print("   " + str(nomor + 1) + " " + tanda + " " + data["Tugas"] + " | " + data["Mata Kuliah"] + " | " + data["Deadline"])
-            print("\n========================================")
-            pilih = input("Centang nomor tugas (0 untuk kembali): ")
+                    tanda = "[ ]"
+                    if data["Status"] == "Selesai":
+                        tanda = "[V]"
+                    print(f"{nomor + 1:<5} {tanda:<10} {data['Tugas'][:24]:<25} {data['Mata Kuliah'][:24]:<25} {data['Deadline']}")
+                print("-" * 110)
+            print("\nKeterangan: [ ] Belum Selesai | [V] Selesai")
+            print("=" * 110)
+            pilih = input("\nCentang nomor tugas (0 untuk kembali): ")
             if pilih != "0":
                 pilih = int(pilih) - 1
                 if pilih >= 0 and pilih < len(daftar_tugas):
                     daftar_tugas[pilih]["Status"] = "Selesai"
-                    tulis_csv("todo.csv", ["Nama", "Tugas", "Mata Kuliah", "Deskripsi", "Deadline", "Prioritas", "Status"], semua)
+                    tulis_csv(
+                        "todo.csv",
+                        ["Nama", "Tugas", "Mata Kuliah", "Deskripsi",
+                        "Deadline", "Prioritas", "Status"],
+                        semua
+                    )
                     print("\n[V] Tugas berhasil dicentang!")
+                else:
+                    print("\nNomor tugas tidak ditemukan.")
         elif pilihan == "4":
-            print("\n" + "=" * 95)
-            print("                 UNIDAY - DELETE TASK")
-            print("=" * 95)
-            print("Keterangan: No | Tugas | Matkul | Deskripsi | Deadline | Prioritas | Status")
+            print("\n" + "=" * 110)
+            print("                    UNIDAY - DELETE TASK")
+            print("                   Manage Your Daily Tasks")
+            print("=" * 110)
             semua = baca_csv("todo.csv")
             daftar_tugas = []
             for data in semua:
                 if data["Nama"] == nama:
                     daftar_tugas.append(data)
             if len(daftar_tugas) == 0:
-                print("Belum ada tugas.")
+                print("\nBelum ada tugas yang ditambahkan.")
             else:
-                print("NO  | TUGAS | MATKUL | DESKRIPSI | DEADLINE | PRIORITAS | STATUS")
-                print("-" * 95)
+                print(f"{'NO':<5} {'TUGAS':<17} {'MATKUL':<17} {'DESKRIPSI':<22} {'DEADLINE':<15} {'PRIORITAS':<15} {'STATUS'}")
+                print("-" * 110)
                 for nomor in range(len(daftar_tugas)):
                     data = daftar_tugas[nomor]
-                    print(str(nomor + 1) + " | " + data["Tugas"] + " | " + data["Mata Kuliah"] + " | " + data["Deskripsi"] + " | " + data["Deadline"] + " | " + data["Prioritas"] + " | " + data["Status"])
-                print("=" * 95)
-                pilih = int(input("Pilih nomor tugas yang ingin dihapus: ")) - 1
-                if pilih >= 0 and pilih < len(daftar_tugas):
-                    semua.remove(daftar_tugas[pilih])
-                    tulis_csv("todo.csv", ["Nama", "Tugas", "Mata Kuliah", "Deskripsi", "Deadline", "Prioritas", "Status"], semua)
-                    print("\nTugas berhasil dihapus!")
-                else:
-                    print("Nomor tugas tidak ditemukan.")
+                    print(f"{nomor + 1:<5} {data['Tugas'][:16]:<17} {data['Mata Kuliah'][:16]:<17} {data['Deskripsi'][:21]:<22} {data['Deadline'][:14]:<15} {data['Prioritas'][:14]:<15} {data['Status']}")
+                print("-" * 110)
+                pilih = input("\nPilih nomor tugas yang ingin dihapus (0 untuk kembali): ")
+                if pilih != "0":
+                    pilih = int(pilih) - 1
+                    if pilih >= 0 and pilih < len(daftar_tugas):
+                        semua.remove(daftar_tugas[pilih])
+                        tulis_csv(
+                            "todo.csv",
+                            ["Nama", "Tugas", "Mata Kuliah", "Deskripsi",
+                            "Deadline", "Prioritas", "Status"],
+                            semua
+                        )
+                        print("\nTugas berhasil dihapus!")
+                    else:
+                        print("\nNomor tugas tidak ditemukan.")
         elif pilihan == "5":
             print("Kembali ke beranda...")
             break
@@ -315,34 +338,41 @@ def catatan_matkul():
                 print("Belum ada catatan tersimpan.")
                 continue
             print("\n===== DAFTAR CATATAN MATA KULIAH =====")
-            print("Keterangan: No | Matkul | Topik | Isi (di dalam kotak)")
-            for nomor in range(len(data)):
-                item = data[nomor]
-                print(str(nomor + 1) + ". Matkul: " + item[0] + " | Topik: " + item[1])
-                panjang = len(item[2]) + 4
-                print("+" + "-" * (panjang - 2) + "+")
-                print("| " + item[2] + " |")
-                print("+" + "-" * (panjang - 2) + "+")
-            print("Total Catatan : " + str(len(data)))
+            print("-" * 85)
+            print(f"{'No':<4} {'Mata Kuliah':<20} {'Topik':<25} {'Isi Catatan'}")
+            print("-" * 85)
+            for nomor, item in enumerate(data, start=1):
+                if item[0] == "Matkul":
+                    continue
+
+                print(
+                    f"{nomor:<4} {item[0]:<20} "
+                    f"{item[1]:<25} {item[2]}"
+                )
+            print("-" * 85)
+            print("Total Catatan :", len(data))
         elif pilih == "3":
             kata = input("Masukkan kata kunci materi/matkul: ")
             data = baca_catatan()
             hasil_cari = cari_materi(data, kata)
             if len(hasil_cari) == 0:
-                print("Materi tidak ketemu.")
+                print("Materi tidak ditemukan.")
                 continue
-            print("\n===== HASIL PENCARIAN '" + kata + "' =====")
-            print("Keterangan: No | Matkul | Topik | Isi")
-            for nomor in range(len(hasil_cari)):
-                item = hasil_cari[nomor]
-                print(str(nomor + 1) + ". Matkul: " + item[0] + " | Topik: " + item[1])
-                panjang = len(item[2]) + 4
-                print("+" + "-" * (panjang - 2) + "+")
-                print("| " + item[2] + " |")
-                print("+" + "-" * (panjang - 2) + "+")
+            print("\n===== HASIL PENCARIAN =====")
+            print("-" * 85)
+            print(f"{'No':<4} {'Mata Kuliah':<20} {'Topik':<25} {'Isi Catatan'}")
+            print("-" * 85)
+            for nomor, item in enumerate(hasil_cari, start=1):
+                if item[0] == "Matkul":
+                    continue
+                print(
+                    f"{nomor:<4} {item[0]:<20} "
+                    f"{item[1]:<25} {item[2]}"
+                )
+            print("-" * 85)
+            print("Total Hasil :", len(hasil_cari))
         elif pilih == "0":
             print("Selesai, keluar program.")
-            break
         else:
             print("Pilihan tidak ada.")
 
@@ -427,30 +457,42 @@ def hitung_predikat(ipk):
 
 # TAMPILKAN STUDY TRACKER 1 MAHASISWA
 def tampilkan_tracker_1_orang(nama_tampil):
-    print("\n========================================")
-    print("NAMA MAHASISWA : " + nama_tampil)
-    print("========================================")
-    print("--- NILAI ---")
-    print("Keterangan: No | Mata Kuliah | Kuis | UTS | UAS | Nilai Akhir | Huruf")
+    print("\n" + "=" * 95)
+    print("                 UNIDAY - STUDY TRACKER")
+    print("                 NAMA MAHASISWA: " + nama_tampil)
+    print("=" * 95)
+
+    # NILAI MATA KULIAH
+    print("\nNILAI MATA KULIAH")
+    print("-" * 95)
+
+    print(f"{'NO':<5} {'MATA KULIAH':<20} {'KUIS':<10} {'UTS':<10} {'UAS':<10} {'NILAI AKHIR':<17} {'HURUF'}")
+    print("-" * 95)
+
     ada_nilai = False
     hitung = 1
+
     for nomor in range(len(nilai_list)):
-        # Nama kosong = data lama, tetep ditampilin biar gak ilang
         if nilai_list[nomor][0] == nama_tampil or nilai_list[nomor][0] == "":
             matkul = nilai_list[nomor][1]
             kuis = nilai_list[nomor][2]
             uts = nilai_list[nomor][3]
             uas = nilai_list[nomor][4]
+
             akhir, huruf = hitung_nilai(kuis, uts, uas)
-            bulat = akhir // 1
-            sisa = round(akhir % 1, 2)
-            print(str(hitung) + ". " + matkul + " | Kuis: " + str(kuis) + " | UTS: " + str(uts) + " | UAS: " + str(uas) + " | Nilai Akhir: " + str(round(akhir, 2)) + " (bulat " + str(bulat) + " sisa " + str(sisa) + ")" + " | Huruf: " + huruf)
+
+            print(f"{hitung:<5} {matkul[:19]:<20} {kuis:<10} {uts:<10} {uas:<10} {round(akhir, 2):<17} {huruf}")
+
             ada_nilai = True
-            hitung = hitung + 1
+            hitung += 1
     if not ada_nilai:
         print("Belum ada nilai!")
-    print("--- RIWAYAT IPK ---")
-    print("Keterangan: No | Semester | IPK | Predikat")
+    print("-" * 95)
+    # RIWAYAT IPK
+    print("\nRIWAYAT IPK")
+    print("-" * 95)
+    print(f"{'NO':<10} {'SEMESTER':<20} {'IPK':<15} {'PREDIKAT'}")
+    print("-" * 95)
     ada_ipk = False
     hitung_ipk = 1
     for nomor in range(len(ipk_list)):
@@ -458,20 +500,19 @@ def tampilkan_tracker_1_orang(nama_tampil):
             semester = ipk_list[nomor][1]
             ipk = ipk_list[nomor][2]
             predikat = hitung_predikat(ipk)
-            print(str(hitung_ipk) + ". Semester " + semester + " | IPK: " + str(ipk) + " | Predikat: " + predikat)
+            print(f"{hitung_ipk:<10} {'Semester ' + semester:<20} {ipk:<15} {predikat}")
             ada_ipk = True
-            hitung_ipk = hitung_ipk + 1
+            hitung_ipk += 1
     if not ada_ipk:
-        print("Belum input IPK!")
-
+        print("Belum ada riwayat IPK!")
+    print("-" * 95)
+    print("=" * 95)
 # STUDY TRACKER MAHASISWA - CUMA PUNYA DIA SENDIRI
 def study_tracker(nama):
     baca_data_tracker()
-    while True:
+    while True: 
         print("\n========== STUDY TRACKER ==========")
         print("Nama Mahasiswa : " + nama)
-        print("Keterangan Nilai: Nama | Mata Kuliah | Kuis | UTS | UAS | Nilai Akhir | Huruf")
-        print("Keterangan IPK: Nama | Semester | IPK | Predikat")
         print("====================================")
         print("1. Lihat Nilai dan IPK Saya")
         print("2. Input Nilai (Kuis, UTS, UAS)")
@@ -504,61 +545,113 @@ def study_tracker(nama):
             print("Nama: " + nama + " | Semester: " + semester + " | IPK: " + str(ipk))
         elif pilih == "4":
             daftar_saya = []
+            # Mengambil nilai milik mahasiswa yang sedang login
             for data in nilai_list:
                 if data[0] == nama or data[0] == "":
                     daftar_saya.append(data)
             if len(daftar_saya) == 0:
-                print("Belum ada nilai yang bisa diubah!")
+                print("\nBelum ada nilai yang bisa diubah!")
             else:
-                print("\nDaftar Mata Kuliah - " + nama + ":")
-                print("NO | MATA KULIAH | KUIS | UTS | UAS")
+                print("\n" + "=" * 75)
+                print("                    UBAH NILAI MATA KULIAH")
+                print("                    NAMA: " + nama)
+                print("=" * 75)
+                print(f"{'NO':<8} {'MATA KULIAH':<25} {'KUIS':<12} {'UTS':<12} {'UAS'}")
+                print("-" * 75)
+                # Menampilkan daftar nilai
                 for nomor in range(len(daftar_saya)):
-                    print(str(nomor + 1) + " . " + daftar_saya[nomor][1] + " | Kuis: " + str(daftar_saya[nomor][2]) + " | UTS: " + str(daftar_saya[nomor][3]) + " | UAS: " + str(daftar_saya[nomor][4]))
+                    print(f"{nomor + 1:<8} {daftar_saya[nomor][1][:24]:<25} {daftar_saya[nomor][2]:<12} {daftar_saya[nomor][3]:<12} {daftar_saya[nomor][4]}")
+                print("-" * 75)
                 try:
-                    nomor_pilih = int(input("Nomor yang mau diubah: ")) - 1
+                    nomor_pilih = int(input("\nPilih nomor mata kuliah yang ingin diubah: ")) - 1
                     if nomor_pilih >= 0 and nomor_pilih < len(daftar_saya):
                         target = daftar_saya[nomor_pilih]
+                        print("\n" + "-" * 75)
+                        print("                 INPUT NILAI BARU")
+                        print("-" * 75)
                         for data in nilai_list:
                             if data == target:
                                 data[0] = nama
-                                data[2] = input_angka("Kuis baru: ", 0, 100)
-                                data[3] = input_angka("UTS baru: ", 0, 100)
-                                data[4] = input_angka("UAS baru: ", 0, 100)
+                                data[2] = input_angka("Masukkan Kuis baru : ", 0, 100)
+                                data[3] = input_angka("Masukkan UTS baru  : ", 0, 100)
+                                data[4] = input_angka("Masukkan UAS baru  : ", 0, 100)
                                 break
                         simpan_tracker()
+                        print("-" * 75)
                         print("Nilai berhasil diubah!")
+                        print("-" * 75)
                     else:
-                        print("Nomor tidak ditemukan!")
+                        print("\nNomor mata kuliah tidak ditemukan!")
                 except ValueError:
-                    print("Masukkan nomor yang valid!")
+                    print("\nMasukkan nomor yang valid!")
         elif pilih == "5":
-            daftar_saya = []
-            for data in nilai_list:
-                if data[0] == nama or data[0] == "":
-                    daftar_saya.append(data)
-            if len(daftar_saya) == 0:
-                print("Belum ada nilai yang bisa dihapus!")
-            else:
-                print("\nDaftar Mata Kuliah - " + nama + ":")
-                print("NO | MATA KULIAH | KUIS | UTS | UAS")
-                for nomor in range(len(daftar_saya)):
-                    print(str(nomor + 1) + " . " + daftar_saya[nomor][1] + " | Kuis: " + str(daftar_saya[nomor][2]) + " | UTS: " + str(daftar_saya[nomor][3]) + " | UAS: " + str(daftar_saya[nomor][4]))
-                try:
-                    nomor_pilih = int(input("Nomor yang mau dihapus: ")) - 1
-                    if nomor_pilih >= 0 and nomor_pilih < len(daftar_saya):
-                        nilai_list.remove(daftar_saya[nomor_pilih])
-                        simpan_tracker()
-                        print("Nilai berhasil dihapus!")
+            print("\n===== HAPUS DATA STUDY TRACKER =====")
+            print("1. Hapus Nilai Mata Kuliah")
+            print("2. Hapus Riwayat IPK")
+            print("0. Kembali")
+            hapus = input("Pilih menu: ")
+            # HAPUS NILAI MATA KULIAH
+            if hapus == "1":
+                daftar_saya = []
+                # Mencari nilai mahasisw
+                # Mencari nilai milik mahasiswa
+                for data in nilai_list:
+                    if data[0] == nama or data[0] == "":
+                        daftar_saya.append(data)
+                # Mengecek apakah ada nilai
+                if len(daftar_saya) == 0:
+                    print("\nBelum ada nilai yang bisa dihapus!")
+                else:
+                    print("\n" + "=" * 75)
+                    print("                 HAPUS NILAI MATA KULIAH")
+                    print("                 NAMA: " + nama)
+                    print("=" * 75)
+                    print(f"{'NO':<8} {'MATA KULIAH':<25} {'KUIS':<12} {'UTS':<12} {'UAS'}")
+                    print("-" * 75)
+                    # Menampilkan semua nilai
+                    for i in range(len(daftar_saya)):
+                        print(f"{i + 1:<8} {daftar_saya[i][1]:<25} {daftar_saya[i][2]:<12} {daftar_saya[i][3]:<12} {daftar_saya[i][4]}")
+                    print("-" * 75)
+                    try:
+                        nomor = int(input("\nNomor yang mau dihapus: ")) - 1
+                        if nomor >= 0 and nomor < len(daftar_saya):
+                            nilai_list.remove(daftar_saya[nomor])
+                            simpan_tracker()
+                            print("\nNilai berhasil dihapus!")
+                        else:
+                            print("\nNomor tidak ditemukan!")
+                    except ValueError:
+                        print("\nMasukkan nomor yang valid!")
+            elif hapus == "2":
+                    daftar_saya = []
+                    for data in ipk_list:
+                        if data[0] == nama or data[0] == "":
+                            daftar_saya.append(data)
+                    if len(daftar_saya) == 0:
+                        print("Belum ada riwayat IPK yang bisa dihapus!")
                     else:
-                        print("Nomor tidak ditemukan!")
-                except ValueError:
-                    print("Masukkan nomor yang valid!")
+                        print("\n===== RIWAYAT IPK =====")
+                        print(f"{'NO':<8} {'SEMESTER':<20} {'IPK'}")
+
+                        for i in range(len(daftar_saya)):
+                            print(f"{i + 1:<8} {'Semester ' + str(daftar_saya[i][1]):<20} {daftar_saya[i][2]}")
+                        try:
+                            nomor = int(input("\nNomor IPK yang mau dihapus: ")) - 1
+
+                            if nomor >= 0 and nomor < len(daftar_saya):
+                                ipk_list.remove(daftar_saya[nomor])
+                                simpan_tracker()
+                                print("Riwayat IPK berhasil dihapus!")
+                            else:
+                                print("Nomor tidak ditemukan!")
+
+                        except ValueError:
+                            print("Masukkan nomor yang valid!")
         elif pilih == "6":
             print("Kembali ke menu utama...")
             break
         else:
-            print("Pilihan tidak tersedia!")
-
+            print("Terjadi Kesalahan!")
 # BERANDA MAHASISWA
 def beranda_mahasiswa(nama, kelas):
     while True:
@@ -634,7 +727,6 @@ def pilih_kelas_jadwal():
 def atur_jadwal_admin():
     while True:
         print("\n--- JADWAL KULIAH - ADMIN ---")
-        print("Keterangan: Kelas | Hari | Mata Kuliah | Jam | Dosen | Ruangan")
         print("1. Tampilkan Jadwal")
         print("2. Masukkan Jadwal (Senin-Jumat)")
         print("3. Tambah Jadwal (Baru/Pindahan)")
@@ -708,30 +800,59 @@ def atur_jadwal_admin():
                 print("Gak ketemu!")
         elif pilih == "5":
             kelas_admin = pilih_kelas_jadwal()
-            tampilkan_jadwal(kelas_admin)
             print("\n--- GANTI JADWAL - KELAS " + kelas_admin + " ---")
-            print("Keterangan: No | Hari | Mata Kuliah | Jam | Dosen | Ruangan")
-            nomor = int(input("Nomor yang mau diganti: ")) - 1
-            if nomor >= 0 and nomor < len(jadwal_list) and jadwal_list[nomor][0] == kelas_admin:
-                print("Isi baru (kosongin / enter aja kalau gak mau diubah):")
-                matkul_baru = input("Matkul baru [" + jadwal_list[nomor][2] + "]: ")
-                jam_baru = input("Jam baru [" + jadwal_list[nomor][3] + "]: ")
-                dosen_baru = input("Dosen baru [" + jadwal_list[nomor][4] + "]: ")
-                ruangan_baru = input("Ruangan baru [" + jadwal_list[nomor][5] + "]: ")
-                if matkul_baru != "":
-                    jadwal_list[nomor][2] = matkul_baru
-                if jam_baru != "":
-                    jadwal_list[nomor][3] = jam_baru
-                if dosen_baru != "":
-                    jadwal_list[nomor][4] = dosen_baru
-                if ruangan_baru != "":
-                    jadwal_list[nomor][5] = ruangan_baru
-                simpan_jadwal()
-                if len(notif_list) == 0:
-                    notif_list.append("ada")
-                print("Berhasil diganti!")
-            else:
-                print("Nomor salah! Itu bukan jadwal kelas " + kelas_admin)
+            print("Pilih hari jadwal yang ingin diganti:")
+            print("1. Senin")
+            print("2. Selasa")
+            print("3. Rabu")
+            print("4. Kamis")
+            print("5. Jumat")
+            hari_list = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
+            try:
+                pilih_hari = int(input("Pilih hari (1-5): ")) - 1
+                if pilih_hari >= 0 and pilih_hari < len(hari_list):
+                    hari_pilih = hari_list[pilih_hari]
+                    # Mengambil jadwal berdasarkan kelas dan hari
+                    daftar_jadwal = []
+                    for data in jadwal_list:
+                        if data[0] == kelas_admin and data[1].lower() == hari_pilih.lower():
+                            daftar_jadwal.append(data)
+                    if len(daftar_jadwal) == 0:
+                        print("Belum ada jadwal pada hari " + hari_pilih + "!")
+                    else:
+                        print("\nJadwal Hari " + hari_pilih)
+                        print("-" * 80)
+                        print(f"{'No':<5} {'Mata Kuliah':<25} {'Jam':<15} {'Dosen':<18} {'Ruangan'}")
+                        print("-" * 80)
+                        for nomor, data in enumerate(daftar_jadwal, start=1):
+                            print(f"{nomor:<5} {data[2]:<25} {data[3]:<15} {data[4]:<18} {data[5]}")
+                        print("-" * 80)
+                        nomor = int(input("Nomor jadwal yang mau diganti: ")) - 1
+                        if nomor >= 0 and nomor < len(daftar_jadwal):
+                            target = daftar_jadwal[nomor]
+                            print("\nIsi baru (kosongin / enter aja kalau gak mau diubah):")
+                            matkul_baru = input("Matkul baru [" + target[2] + "]: ")
+                            jam_baru = input("Jam baru [" + target[3] + "]: ")
+                            dosen_baru = input("Dosen baru [" + target[4] + "]: ")
+                            ruangan_baru = input("Ruangan baru [" + target[5] + "]: ")
+                            if matkul_baru != "":
+                                target[2] = matkul_baru
+                            if jam_baru != "":
+                                target[3] = jam_baru
+                            if dosen_baru != "":
+                                target[4] = dosen_baru
+                            if ruangan_baru != "":
+                                target[5] = ruangan_baru
+                            simpan_jadwal()
+                            if len(notif_list) == 0:
+                                notif_list.append("ada")
+                            print("Berhasil diganti!")
+                        else:
+                            print("Nomor jadwal tidak ditemukan!")
+                else:
+                    print("Pilihan hari tidak valid!")
+            except ValueError:
+                print("Masukkan angka yang valid!")
         elif pilih == "6":
             kelas_admin = pilih_kelas_jadwal()
             tampilkan_jadwal(kelas_admin)
@@ -777,27 +898,15 @@ def menu_admin():
         if pilihan == "1":
             semua = baca_csv("akun.csv")
             urut = urutkan_mahasiswa(semua)
-            print("\n" + "=" * 92)
+            print("\n" + "=" * 115)
             print("DATA MAHASISWA UNIDAY - SEMUA KELAS")
-            print("=" * 92)
-            print("No | Nama | NIM | Username | Kelas | Prodi | Fakultas | Status")
-            print("-" * 90)
+            print("=" * 115)
+            print(f"{'NO':<5} {'NAMA':<20} {'NIM':<12} {'USERNAME':<15} {'KELAS':<7} {'PRODI':<18} {'FAKULTAS':<18} {'STATUS'}")
+            print("-" * 115)
             for nomor in range(len(urut)):
                 data = urut[nomor]
-                nama_rata = data["Nama"]
-                while len(nama_rata) < 20:
-                    nama_rata = nama_rata + " "
-                nim_rata = data["NIM"]
-                while len(nim_rata) < 12:
-                    nim_rata = nim_rata + " "
-                user_rata = data["Username"]
-                while len(user_rata) < 12:
-                    user_rata = user_rata + " "
-                prodi_rata = data["Prodi"]
-                while len(prodi_rata) < 15:
-                    prodi_rata = prodi_rata + " "
-                print(str(nomor + 1) + " | " + nama_rata + " | " + nim_rata + " | " + user_rata + " | " + data["Kelas"] + " | " + prodi_rata + " | " + data["Fakultas"] + " | " + data["Status"])
-            print("-" * 90)
+                print(f"{nomor + 1:<5} {data['Nama'][:19]:<20} {data['NIM']:<12} {data['Username'][:14]:<15} {data['Kelas']:<7} {data['Prodi'][:17]:<18} {data['Fakultas'][:17]:<18} {data['Status']}")
+            print("-" * 115)
             print("Jumlah Mahasiswa: " + str(len(urut)))
         elif pilihan == "2":
             atur_jadwal_admin()
