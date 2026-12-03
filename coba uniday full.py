@@ -1,4 +1,7 @@
 import csv
+import textwrap
+from datetime import datetime
+
   
 nilai_list = []
 ipk_list = []
@@ -178,21 +181,30 @@ def todo_list(nama):
         print("========================================")
         pilihan = input("Pilih menu (1-5): ")
         if pilihan == "1":
-            print("\n========================================")
+            print("\n" + "=" * 110)
             print("        UNIDAY - ADD NEW TASK")
             print("          Track Your Daily Tasks")
-            print("========================================")
+            print("=" * 110)
             tugas = input("Nama Tugas       : ")
             matkul = input("Mata Kuliah      : ")
             deskripsi = input("Deskripsi Tugas  : ")
-            deadline = input("Deadline         : ")
+            deadline = input("Deadline (DD-MM-YYYY): ")
             prioritas = input("Prioritas (Tinggi/Sedang/Rendah): ")
+            # Meminta deadline tugas
+            while True:
+                try:
+                    tanggal = datetime.strptime(deadline, "%d-%m-%Y")
+                    deadline = tanggal.strftime("%d-%m-%Y")
+                    break
+                except ValueError:
+                    print("Tanggal tidak valid! Silakan masukkan kembali.")
             with open("todo.csv", "a", newline="") as file:
                 writer = csv.writer(file)
                 if file.tell() == 0:
                     writer.writerow(["Nama", "Tugas", "Mata Kuliah", "Deskripsi", "Deadline", "Prioritas", "Status"])
                 writer.writerow([nama, tugas, matkul, deskripsi, deadline, prioritas, "Belum Selesai"])
             print("\nTugas berhasil ditambahkan!")
+
         elif pilihan == "2":
             print("\n" + "=" * 110)
             print("                  UNIDAY - MY TASK LIST - " + nama)
@@ -203,7 +215,6 @@ def todo_list(nama):
             for data in semua:
                 if data["Nama"] == nama:
                     daftar_tugas.append(data)
-
             if len(daftar_tugas) == 0:
                 print("\nBelum ada tugas yang ditambahkan.")
             else:
@@ -211,7 +222,28 @@ def todo_list(nama):
                 print("-" * 110)
                 for nomor in range(len(daftar_tugas)):
                     data = daftar_tugas[nomor]
-                    print(f"{nomor + 1:<5} {data['Tugas'][:16]:<17} {data['Mata Kuliah'][:16]:<17} {data['Deskripsi'][:21]:<22} {data['Deadline'][:14]:<15} {data['Prioritas'][:14]:<15} {data['Status']}")
+                    # Membungkus teks agar turun ke baris berikutnya
+                    tugas = textwrap.wrap(data["Tugas"], width=16) or [""]
+                    matkul = textwrap.wrap(data["Mata Kuliah"], width=16) or [""]
+                    deskripsi = textwrap.wrap(data["Deskripsi"], width=21) or [""]
+                    deadline = textwrap.wrap(data["Deadline"], width=14) or [""]
+                    prioritas = textwrap.wrap(data["Prioritas"], width=14) or [""]
+                    status = textwrap.wrap(data["Status"], width=15) or [""]
+                    # Menentukan jumlah baris berdasarkan teks terpanjang
+                    jumlah_baris = max(
+                        len(tugas), len(matkul), len(deskripsi),
+                        len(deadline), len(prioritas), len(status)
+                    )
+                    for i in range(jumlah_baris):
+                        print(
+                            f"{nomor + 1 if i == 0 else '':<5} "
+                            f"{tugas[i] if i < len(tugas) else '':<17} "
+                            f"{matkul[i] if i < len(matkul) else '':<17} "
+                            f"{deskripsi[i] if i < len(deskripsi) else '':<22} "
+                            f"{deadline[i] if i < len(deadline) else '':<15} "
+                            f"{prioritas[i] if i < len(prioritas) else '':<15} "
+                            f"{status[i] if i < len(status) else ''}"
+                        )
                 print("-" * 110)
                 print("Total Tugas: " + str(len(daftar_tugas)))
                 print("=" * 110)
