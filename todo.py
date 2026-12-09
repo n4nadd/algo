@@ -2,6 +2,7 @@ import csv
 import textwrap
 from datetime import datetime
 
+# TO-DO LIST
 def todo_list(nama):
     while True:
         print("\n========================================")
@@ -16,19 +17,18 @@ def todo_list(nama):
         print("========================================")
         pilihan = input("Pilih menu (1-5): ")
         if pilihan == "1":
-            print("\n" + "=" * (len(deskripsi) + 20))
+            print("\n" + "=" * 110)
             print("        UNIDAY - ADD NEW TASK")
             print("          Track Your Daily Tasks")
-            print("\n" + "=" * (len(deskripsi) + 20))
+            print("=" * 110)
             tugas = input("Nama Tugas       : ")
             matkul = input("Mata Kuliah      : ")
             deskripsi = input("Deskripsi Tugas  : ")
-            deadline = input("Deadline         : ")
             prioritas = input("Prioritas (Tinggi/Sedang/Rendah): ")
             # Meminta deadline tugas
             while True:
-                deadline = input("Deadline (DD-MM-YYYY): ")
-                try:
+                try: 
+                    deadline = input("Deadline (DD-MM-YYYY): ")
                     tanggal = datetime.strptime(deadline, "%d-%m-%Y")
                     deadline = tanggal.strftime("%d-%m-%Y")
                     break
@@ -158,4 +158,4 @@ def todo_list(nama):
             print("Kembali ke beranda...")
             break
         else:
-            print("Pilihan tidak valid!")
+            print("Pilihan tidak valid!")``

@@ -178,11 +178,11 @@ def todo_list(nama):
             tugas = input("Nama Tugas       : ")
             matkul = input("Mata Kuliah      : ")
             deskripsi = input("Deskripsi Tugas  : ")
-            deadline = input("Deadline (DD-MM-YYYY): ")
             prioritas = input("Prioritas (Tinggi/Sedang/Rendah): ")
             # Meminta deadline tugas
             while True:
-                try:
+                try: 
+                    deadline = input("Deadline (DD-MM-YYYY): ")
                     tanggal = datetime.strptime(deadline, "%d-%m-%Y")
                     deadline = tanggal.strftime("%d-%m-%Y")
                     break
