@@ -158,4 +158,4 @@ def todo_list(nama):
             print("Kembali ke beranda...")
             break
         else:
-            print("Pilihan tidak valid!")``
+            print("Pilihan tidak valid!")
