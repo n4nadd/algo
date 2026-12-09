@@ -2,6 +2,23 @@ import csv
 import textwrap
 from datetime import datetime
 
+def baca_csv(nama_file):
+    hasil = []
+    try:
+        with open(nama_file, "r", newline="") as file:
+            reader = csv.DictReader(file)
+            for data in reader:
+                hasil.append(data)  
+    except FileNotFoundError:
+        hasil = [] 
+
+# TULIS CSV
+def tulis_csv(nama_file, kolom, semua_data):
+    with open(nama_file, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=kolom)
+        writer.writeheader()
+        writer.writerows(semua_data)
+        
 # TO-DO LIST
 def todo_list(nama):
     while True:
