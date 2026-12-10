@@ -1,12 +1,21 @@
 import csv
 import textwrap
 from datetime import datetime
+#csv: Membaca dan menyimpan data ke file CSV.
+#textwrap: Mengatur teks panjang agar turun ke baris berikutnya sehingga tabel rapi.
+#datetime: Memvalidasi dan mengatur format tanggal deadline.
 
 def baca_csv(nama_file):
+#def: untuk membuat fungsi
+#nama_file: Parameter nama file yang akan dibaca.
     hasil = []
+#hasil: Menyiapkan list kosong untuk menampung data.
     try:
+#try: memcoba menjalankan perintah
         with open(nama_file, "r", newline="") as file:
+#with open: Membuka file dalam mode membaca.
             reader = csv.DictReader(file)
+#csv.DictReader(): Membaca CSV dalam bentuk dictionary berdasarkan nama kolom.
             for data in reader:
                 hasil.append(data)  
     except FileNotFoundError:
@@ -18,9 +27,10 @@ def tulis_csv(nama_file, kolom, semua_data):
         writer = csv.DictWriter(file, fieldnames=kolom)
         writer.writeheader()
         writer.writerows(semua_data)
-        
+
 # TO-DO LIST
 def todo_list(nama):
+#membuat fungsi 
     while True:
         print("\n========================================")
         print("          UNIDAY - TO-DO LIST")
@@ -47,7 +57,10 @@ def todo_list(nama):
                 try: 
                     deadline = input("Deadline (DD-MM-YYYY): ")
                     tanggal = datetime.strptime(deadline, "%d-%m-%Y")
+                     # Mengubah string menjadi objek tanggal.
+                     # Sekaligus memeriksa validitas tanggal.
                     deadline = tanggal.strftime("%d-%m-%Y")
+                     # Mengubah kembali tanggal ke format DD-MM-YYYY.
                     break
                 except ValueError:
                     print("Tanggal tidak valid! Silakan masukkan kembali.")
@@ -167,7 +180,7 @@ def todo_list(nama):
                             ["Nama", "Tugas", "Mata Kuliah", "Deskripsi",
                             "Deadline", "Prioritas", "Status"],
                             semua
-                        )
+                        )  
                         print("\nTugas berhasil dihapus!")
                     else:
                         print("\nNomor tugas tidak ditemukan.")
